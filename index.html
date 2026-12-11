@@ -97,7 +97,7 @@
             height: 100%;
             display: block;
         }
-        .surface-img { object-fit: cover; object-position: center 50%; }
+        .surface-img { object-fit: cover; object-position: center 44%; transform: scale(1.08); transform-origin: 50% 44%; }
         .surface-canvas { opacity: 0; transition: opacity 0.6s ease; }
         .surface-band.is-live .surface-canvas { opacity: 1; }
 
@@ -191,7 +191,7 @@
             .hero h1 { font-size: 1.7rem !important; line-height: 1.25 !important; margin-bottom: 1rem !important; }
             .hero p { font-size: 0.95rem !important; margin-bottom: 1.75rem !important; }
             .cta-group { margin-bottom: 1.75rem !important; }
-            .surface-band { height: 190px !important; }
+            .surface-band { height: 150px !important; }
             .main-content { padding: 3rem 1.1rem !important; }
             .section-header { margin-bottom: 1.75rem !important; }
             .section-header h2 { font-size: 1.6rem !important; line-height: 1.25 !important; }
@@ -280,7 +280,7 @@ function initSurface(band, MODE) {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var gl = canvas.getContext('webgl', { premultipliedAlpha: false, antialias: true });
     if (!gl) return;
-    var MAX = 4, FRAME_Y = 0.5;
+    var MAX = 4, FRAME_Y = 0.44, ZOOM = 1.08;   /* framing: matches the CSS on .surface-img */
     var vs = 'attribute vec2 p;varying vec2 v;void main(){v=p*0.5+0.5;gl_Position=vec4(p,0.0,1.0);}';
     var fs = [
         'precision highp float;',
@@ -296,8 +296,9 @@ function initSurface(band, MODE) {
         'void main(){',
         '  vec2 px=vec2(v.x,1.0-v.y)*res;',
         '  float H=res.y;',
-        '  float yT=H*0.22, yB=H*0.9;',              /* top of the cells, bottom of the springs */
-        '  float cellTop=H*0.22, cellBot=H*0.46;',   /* band of blue fluid cells */
+        '  float yT=(0.385-crop.y)/crop.w*H;',       /* top of the fluid cells, in the picture */
+        '  float yB=H*1.02;',                          /* compression fades to zero at the bottom edge */
+        '  float cellTop=(0.385-crop.y)/crop.w*H, cellBot=(0.478-crop.y)/crop.w*H;',
         '  if(mode<0.5){',
         '    float R=min(res.x,res.y)*0.22; vec2 off=vec2(0.0); float shade=0.0;',
         '    for(int i=0;i<' + MAX + ';i++){ vec4 q=presses[i]; if(q.w<=0.0) continue;',
@@ -357,7 +358,12 @@ function initSurface(band, MODE) {
         gl.viewport(0, 0, canvas.width, canvas.height);
         var ia = img.naturalWidth / img.naturalHeight, ba = W / H, sx = 1, sy = 1;
         if (ba > ia) sy = ia / ba; else sx = ba / ia;
-        gl.uniform4f(U.crop, (1 - sx) / 2, (1 - sy) * FRAME_Y, sx, sy);
+        /* zoom so the same slice of the picture shows on any screen shape (desktop framing: 38% of the picture height) */
+        var Z = Math.max(ZOOM, sy / 0.38);
+        img.style.transform = 'scale(' + Z.toFixed(3) + ')';
+        img.style.transformOrigin = '50% ' + (FRAME_Y * 100) + '%';
+        var ux = 0.5, uy = (1 - sy) * FRAME_Y + sy * FRAME_Y;   /* zoom about the same point as the CSS transform-origin */
+        gl.uniform4f(U.crop, ux - 0.5 * sx / Z, uy - FRAME_Y * sy / Z, sx / Z, sy / Z);
         gl.uniform2f(U.res, W, H);
     }
     var start = performance.now(), presses = [], nextAuto = 0.8, spot = 1;
@@ -373,7 +379,7 @@ function initSurface(band, MODE) {
         var t = now();
         if (t > nextAuto) {
             var n; do { n = Math.floor(Math.random() * SPOTS.length); } while (n === spot); spot = n;
-            presses.push({ x: W * (SPOTS[spot] + (Math.random() - 0.5) * 0.06), y: H * 0.40, t0: t, s: 1.0 });
+            presses.push({ x: W * (SPOTS[spot] + (Math.random() - 0.5) * 0.06), y: H * 0.45, t0: t, s: 1.0 });
             if (presses.length > MAX) presses.shift();
             nextAuto = t + GAPS[Math.floor(Math.random() * GAPS.length)];
         }
