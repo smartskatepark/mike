@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/400.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/500.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/600.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/700.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FutureSurface Technologies</title>
@@ -50,7 +54,7 @@
             display: inline-block; padding: 0.35rem 1.25rem; background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.2); color: var(--accent-primary); border-radius: 9999px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; margin-bottom: 1.5rem; width: max-content; max-width: 100%; }
 
         .hero h1 {
-            font-size: 3.2rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.04em; margin-bottom: 1.5rem; max-width: 850px; margin-left: auto; margin-right: auto;
+            font-size: 3.2rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.04em; margin-bottom: 2.25rem; max-width: 850px; margin-left: auto; margin-right: auto;
         }
 
         .hero p {
@@ -188,7 +192,7 @@
             .nav-links a { font-size: 0.88rem !important; }
             .badge { font-size: 0.65rem !important; margin-bottom: 1.1rem !important; }
             .hero { overflow: hidden; padding: 2.5rem 1.1rem 1.75rem 1.1rem !important; }
-            .hero h1 { font-size: 1.7rem !important; line-height: 1.25 !important; margin-bottom: 1rem !important; }
+            .hero h1 { font-size: 1.7rem !important; line-height: 1.25 !important; margin-bottom: 1.5rem !important; }
             .hero p { font-size: 0.95rem !important; margin-bottom: 1.75rem !important; }
             .cta-group { margin-bottom: 1.75rem !important; }
             .surface-band { height: 150px !important; }
@@ -200,6 +204,9 @@
             .sector-card { padding: 1.6rem !important; }
             footer { margin-top: 2rem !important; padding: 2rem 1.1rem !important; }
         }
+    
+        /* Gray text in Space Grotesk; headings keep the original font */
+        .nav-links a, .hero p, .section-header p, .sector-card p, footer { font-family: 'Space Grotesk', -apple-system, 'Segoe UI', Arial, sans-serif; }
     </style>
 </head>
 <body>
@@ -219,7 +226,6 @@
     <header class="hero">
         <span class="badge">Active Impact Technologies</span>
         <h1>Next-generation safety engineering for transforming hard surfaces into smart, impact-absorbing surfaces.</h1>
-        <p>Our systems allow structural floors, stairs, and walls to dynamically shift states for maximum protection. By utilizing handheld devices, voice tech, or motion sensors, the platform detects a falling trajectory to activate targeted safety zones instantly.</p>
         <div class="cta-group">
             <a href="designs.html" class="btn btn-primary">Explore Our Tech</a>
             <a href="dataroom.html" class="btn btn-secondary">Download Whitepaper</a>
@@ -235,14 +241,14 @@
 
     <main class="main-content">
         <section class="section-header">
-            <h2>Targeted Market Segments</h2>
-            <p>Deploying responsive impact defense infrastructure across commercial and civic sectors.</p>
+            <h2>Protection That Activates on Demand</h2>
+            <p>Using motion sensors, wearables, or voice, our surfaces are designed to activate targeted safety zones the moment a fall begins.</p>
         </section>
 
         <div class="sector-grid">
             <a href="applications.html" class="sector-card">
                 <div>
-                    <h3>Sports Facilities</h3>
+                    <h3>Sports Venues</h3>
                     <p>Adaptive impact arrays for turf fields and skate structures.</p>
                 </div>
                 <span class="sector-link">View Systems &rarr;</span>
@@ -250,7 +256,7 @@
 
             <a href="applications.html" class="sector-card">
                 <div>
-                    <h3>Industrial Zones</h3>
+                    <h3>Industrial Facilities</h3>
                     <p>Engineered to shield workers and equipment from structural drop impacts.</p>
                 </div>
                 <span class="sector-link">View Systems &rarr;</span>
@@ -293,7 +299,12 @@ function initSurface(band, MODE) {
         'uniform vec3 hold;',            /* press-and-drag: x, y (px), amount 0..1 */
         'float envDent(float t){ if(t<0.0) return 0.0; if(t<0.22) return smoothstep(0.0,0.22,t); float k=t-0.22; return exp(-k*3.6)*cos(k*5.0); }',
         'float envSquash(float t){ if(t<0.0) return 0.0; if(t<0.18) return smoothstep(0.0,0.18,t); float k=t-0.18; return exp(-k*3.2)*(cos(k*6.0)*0.85+0.15); }',
-        'vec3 sampleTex(vec2 px){ vec2 uv=clamp(px/res,0.0,1.0); uv=crop.xy+uv*crop.zw; return texture2D(tex,uv).rgb; }',
+        'vec3 sampleTex(vec2 px){ vec2 uv=clamp(px/res,0.0,1.0); uv=crop.xy+uv*crop.zw;',
+        '  vec3 c=texture2D(tex,uv).rgb;',
+        /* the slab in the photo stops short of the right edge, leaving a dark notch: continue the slab texture into that corner */
+        '  float m=smoothstep(0.835,0.875,uv.x)*smoothstep(0.262,0.272,uv.y)*(1.0-smoothstep(0.374,0.382,uv.y));',
+        '  if(m>0.0){ vec3 r=texture2D(tex,vec2(1.72-uv.x,uv.y)).rgb*(1.0-0.3*smoothstep(0.86,1.0,uv.x)); c=mix(c,r,m); }',
+        '  return c; }',
         'void main(){',
         '  vec2 px=vec2(v.x,1.0-v.y)*res;',
         '  float H=res.y;',
