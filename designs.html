@@ -105,6 +105,23 @@
                 margin-bottom: 4rem !important;
             } 
         }
+        /* PHONE LAYOUT (added): compact header, tighter spacing */
+        @media (max-width: 640px) {
+            .navbar { flex-direction: row !important; flex-wrap: wrap !important; justify-content: space-between !important; align-items: center !important; gap: 0.6rem 1rem !important; padding: 0.9rem 1.1rem !important; text-align: left !important; }
+            .logo { font-size: 1.15rem !important; }
+            .btn-nav { padding: 0.45rem 0.8rem !important; font-size: 0.8rem !important; }
+            .nav-links { order: 3; width: 100%; justify-content: space-around !important; gap: 0.5rem !important; padding: 0.35rem 0 0 0 !important; margin: 0 !important; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+            .nav-links a { font-size: 0.88rem !important; }
+            .badge { font-size: 0.65rem !important; margin-bottom: 1.1rem !important; }
+            .showcase-header { padding: 2.25rem 1.1rem 0.5rem 1.1rem !important; }
+            .showcase-header h1 { font-size: 1.7rem !important; line-height: 1.25 !important; margin-bottom: 0.9rem !important; }
+            .showcase-header p { font-size: 0.95rem !important; }
+            .blueprint-container { padding: 2rem 1.1rem !important; }
+            .blueprint-row, .blueprint-row:nth-child(even) { gap: 1.25rem !important; margin-bottom: 3rem !important; }
+            .blueprint-info h2 { font-size: 1.5rem !important; line-height: 1.25 !important; margin-bottom: 0.6rem !important; }
+            .blueprint-info p { font-size: 0.95rem !important; line-height: 1.6 !important; margin-bottom: 1rem !important; }
+            .tech-specs-list li { font-size: 0.88rem !important; }
+        }
     </style>
 </head>
 <body>
