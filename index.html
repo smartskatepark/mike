@@ -292,7 +292,12 @@ function initSurface(band, MODE) {
         'uniform vec3 hold;',            /* press-and-drag: x, y (px), amount 0..1 */
         'float envDent(float t){ if(t<0.0) return 0.0; if(t<0.22) return smoothstep(0.0,0.22,t); float k=t-0.22; return exp(-k*3.6)*cos(k*5.0); }',
         'float envSquash(float t){ if(t<0.0) return 0.0; if(t<0.18) return smoothstep(0.0,0.18,t); float k=t-0.18; return exp(-k*3.2)*(cos(k*6.0)*0.85+0.15); }',
-        'vec3 sampleTex(vec2 px){ vec2 uv=clamp(px/res,0.0,1.0); uv=crop.xy+uv*crop.zw; return texture2D(tex,uv).rgb; }',
+        'vec3 sampleTex(vec2 px){ vec2 uv=clamp(px/res,0.0,1.0); uv=crop.xy+uv*crop.zw;',
+        '  vec3 c=texture2D(tex,uv).rgb;',
+        /* the slab in the photo stops short of the right edge, leaving a dark notch: continue the slab texture into that corner */
+        '  float m=smoothstep(0.835,0.875,uv.x)*smoothstep(0.262,0.272,uv.y)*(1.0-smoothstep(0.374,0.382,uv.y));',
+        '  if(m>0.0){ vec3 r=texture2D(tex,vec2(1.72-uv.x,uv.y)).rgb*(1.0-0.3*smoothstep(0.86,1.0,uv.x)); c=mix(c,r,m); }',
+        '  return c; }',
         'void main(){',
         '  vec2 px=vec2(v.x,1.0-v.y)*res;',
         '  float H=res.y;',
