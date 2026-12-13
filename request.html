@@ -129,6 +129,9 @@ footer.fs-foot{display:block!important;max-width:1200px!important;width:auto!imp
 .ff-col a:hover,.ff-cta:hover{color:#06b6d4}
 .ff-bot{margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.06);font-size:.85rem}
 @media (max-width:640px){footer.fs-foot{margin-top:3.5rem!important;padding:2.4rem 1.1rem 1.6rem!important}.ff-top{grid-template-columns:1fr 1fr;gap:1.8rem}.ff-brand{grid-column:1/-1}}
+
+/* Center the nav buttons exactly on the page (logo left, button right) */
+@media (min-width:969px){.navbar{display:grid!important;grid-template-columns:1fr auto 1fr;align-items:center}.navbar .logo{justify-self:start}.navbar .nav-links{justify-self:center}.navbar .btn-nav{justify-self:end}}
 </style>
 </head>
 <body>
