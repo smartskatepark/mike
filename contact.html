@@ -91,7 +91,19 @@
         .logo-mark { width: 60px; height: 38px; flex: none; display: block; transform: translateY(3px); }
         .logo-text { background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
         @media (max-width: 640px) { .logo { gap: 0.25rem; } .logo-mark { width: 54px; height: 34px; transform: translateY(1px); } }
-    </style>
+    
+/* Site footer */
+footer.fs-foot{display:block!important;max-width:1200px!important;width:auto!important;margin:6rem auto 0!important;padding:3.2rem 2rem 2rem!important;border-top:1px solid rgba(255,255,255,.08)!important;text-align:left!important;color:var(--text-secondary);font-family:'Space Grotesk',-apple-system,'Segoe UI',Arial,sans-serif}
+.ff-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:2.5rem}
+.ff-name{font-family:'Inter',-apple-system,sans-serif;font-weight:800;font-size:1.25rem;text-decoration:none;background:linear-gradient(to right,#06b6d4,#3b82f6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ff-brand p{margin:.6rem 0 1rem;max-width:340px;font-size:.95rem;line-height:1.6}
+.ff-cta{color:#06b6d4;text-decoration:none;font-weight:600;font-size:.9rem}
+.ff-col h4{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#e2e8f0;margin-bottom:.9rem;font-weight:600}
+.ff-col a{display:block;color:var(--text-secondary);text-decoration:none;font-size:.92rem;margin-bottom:.55rem}
+.ff-col a:hover,.ff-cta:hover{color:#06b6d4}
+.ff-bot{margin-top:2.6rem;padding-top:1.4rem;border-top:1px solid rgba(255,255,255,.06);font-size:.85rem}
+@media (max-width:640px){footer.fs-foot{margin-top:3.5rem!important;padding:2.4rem 1.1rem 1.6rem!important}.ff-top{grid-template-columns:1fr 1fr;gap:1.8rem}.ff-brand{grid-column:1/-1}}
+</style>
 </head>
 <body>
 
@@ -140,10 +152,14 @@
         </form>
     </main>
 
-    <!-- CENTERED FOOTER OVERRIDE -->
-    <footer style="display: flex; justify-content: center; align-items: center; text-align: center; margin: 6rem auto 0 auto; padding: 3rem 2rem; border-top: 1px solid rgba(255, 255, 255, 0.08); width: 100%;">
-        <p>&copy; 2026 FutureSurface Technologies. All rights reserved. Patent pending.</p>
-    </footer>
+        <footer class="fs-foot">
+  <div class="ff-top">
+    <div class="ff-brand"><a href="index.html" class="ff-name">FutureSurface</a><p>Smart impact-absorbing surfaces for sports, homes and workplaces.</p><a class="ff-cta" href="request.html">Request Portfolio &rarr;</a></div>
+    <div class="ff-col"><h4>Applications</h4><a href="skate.html">Skating Surfaces</a><a href="turf.html">Stadium Turf</a><a href="hockey.html">Hockey Dasher Boards</a><a href="basketball.html">Basketball Courts</a><a href="homes.html">Home Environments</a><a href="playground.html">Playground Safety</a><a href="industrial.html">Industrial Workplace</a></div>
+    <div class="ff-col"><h4>Company</h4><a href="designs.html">Designs</a><a href="applications.html">Applications</a><a href="contact.html">Contact</a><a href="request.html">Request Portfolio</a></div>
+  </div>
+  <div class="ff-bot"><span>&copy; 2026 FutureSurface Technologies. All rights reserved.</span></div>
+</footer>
 
 </body>
 </html>
