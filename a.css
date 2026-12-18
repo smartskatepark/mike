@@ -198,3 +198,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--a1);outline-offs
 
 .ft a.flogo .ftag{font:600 .62rem ui-monospace,Menlo,monospace;background:none;-webkit-text-fill-color:var(--mute)}
 .flogo .fwrap{background:none!important}
+/* top-left logo: Orbitron bold (matches footer) */
+.navw .logo span{font-family:'Orbitron',-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:1.1rem}
+@media (max-width:640px){.navw .logo span{font-size:.82rem;letter-spacing:-.01em}}
