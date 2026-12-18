@@ -191,3 +191,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--a1);outline-offs
 .ft a.flogo .fname{font-weight:800;font-size:1.3rem;background:linear-gradient(to right,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .flogo .ftag{font:600 .62rem ui-monospace,Menlo,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-top:.25rem;-webkit-text-fill-color:var(--mute);background:none}
 @media (max-width:640px){.nav .btn-nav{white-space:nowrap}}
+
+/* logo fonts: Montserrat bold (top), Orbitron bold (footer), stronger fade */
+.logo span{font-family:'Montserrat',-apple-system,'Segoe UI',sans-serif;font-weight:700;background:linear-gradient(90deg,#22d3ee 0%,#06b6d4 30%,#2563eb 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ft a.flogo .fname{font-family:'Orbitron',-apple-system,'Segoe UI',sans-serif;font-weight:700;background:linear-gradient(90deg,#22d3ee 0%,#06b6d4 30%,#2563eb 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+.ft a.flogo .ftag{font:600 .62rem ui-monospace,Menlo,monospace;background:none;-webkit-text-fill-color:var(--mute)}
+.flogo .fwrap{background:none!important}
