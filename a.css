@@ -201,3 +201,10 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--a1);outline-offs
 /* top-left logo: Orbitron bold (matches footer) */
 .navw .logo span{font-family:'Orbitron',-apple-system,'Segoe UI',sans-serif;font-weight:700;font-size:1.1rem}
 @media (max-width:640px){.navw .logo span{font-size:.82rem;letter-spacing:-.01em}}
+/* phone/tablet fixes: wide homepage tile matches the others; footer Company sits under Product */
+@media (max-width:968px){
+ .tile img[style*="21/8"]{aspect-ratio:16/9!important}
+ .ft{grid-template-rows:auto auto 1fr;align-items:start}
+ .ft>div:nth-child(3){grid-column:2;grid-row:2/span 2}
+ .ft>div:nth-child(4){grid-column:1;grid-row:3}
+}
