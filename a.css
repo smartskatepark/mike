@@ -217,4 +217,5 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--a1);outline-offs
 .nav .dd:hover .car,.nav .dd:focus-within .car{transform:rotate(225deg) translate(-2px,-2px)}
 .nav ul .ddm a{display:block;padding:.55rem .9rem;border-radius:9px;white-space:nowrap;color:#cbd5e1}
 .nav ul .ddm a:hover{background:rgba(34,211,238,.1);color:var(--a1)}
-@media (max-width:968px){.nav .ddm,.nav .dd .car{display:none}}
+.nav .ddm .ddall{display:none}
+@media (max-width:968px){.nav .ddm{min-width:260px;max-width:92vw}.nav .dd:hover:not(.open) .ddm,.nav .dd:focus-within:not(.open) .ddm{opacity:0;visibility:hidden}.nav .dd:hover:not(.open) .car,.nav .dd:focus-within:not(.open) .car{transform:rotate(45deg)}.nav .dd.open .ddm{opacity:1;visibility:visible;transform:translate(-50%,0)}.nav .dd.open .car{transform:rotate(225deg) translate(-2px,-2px)}.nav ul .ddm a{padding:.7rem .9rem;font-size:1rem}.nav ul .ddm .ddall{display:block;color:var(--a1);border-bottom:1px solid var(--line);border-radius:9px 9px 0 0;margin-bottom:.25rem}}
