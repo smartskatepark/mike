@@ -209,3 +209,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--a1);outline-offs
  .ft>div:nth-child(4){grid-column:1;grid-row:3}
 }
 @media (max-width:968px){.grid2 .pfirst{order:-1}}
+.nav .dd{position:relative}
+.nav .dd .car{display:inline-block;width:6px;height:6px;margin:0 0 3px 7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.nav .ddm{position:absolute;top:100%;left:50%;transform:translate(-50%,6px);min-width:250px;padding:.9rem .5rem .5rem;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s;z-index:60}
+.nav .ddm::before{content:'';position:absolute;inset:.5rem 0 0 0;background:#090e1c;border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(34,211,238,.12);z-index:-1}
+.nav .dd:hover .ddm,.nav .dd:focus-within .ddm{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.nav .dd:hover .car,.nav .dd:focus-within .car{transform:rotate(225deg) translate(-2px,-2px)}
+.nav ul .ddm a{display:block;padding:.55rem .9rem;border-radius:9px;white-space:nowrap;color:#cbd5e1}
+.nav ul .ddm a:hover{background:rgba(34,211,238,.1);color:var(--a1)}
+@media (max-width:968px){.nav .ddm,.nav .dd .car{display:none}}
